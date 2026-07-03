@@ -45,8 +45,7 @@ class _WeakTopicsReportScreenState
                       child: Text(subject.name),
                     ),
                 ],
-                onChanged: (value) =>
-                    setState(() => _subjectServerId = value),
+                onChanged: (value) => setState(() => _subjectServerId = value),
               ),
             ),
           ),

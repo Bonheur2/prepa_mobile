@@ -5,6 +5,8 @@ import '../../models/question.dart';
 import '../../models/topic.dart';
 import '../../providers/content_providers.dart';
 import '../../theme/app_colors.dart';
+import '../../widgets/bookmark_button.dart';
+import '../../widgets/empty_state.dart';
 
 /// Read-only question browser — lets a student review a topic's question
 /// bank (with answers revealed on tap) without it counting as a quiz
@@ -25,14 +27,9 @@ class QuestionListScreen extends ConsumerWidget {
         error: (error, _) => Center(child: Text('Error: $error')),
         data: (questions) {
           if (questions.isEmpty) {
-            return const Center(
-              child: Padding(
-                padding: EdgeInsets.all(24),
-                child: Text(
-                  'No questions available for this topic yet.',
-                  style: TextStyle(color: AppColors.textSecondary),
-                ),
-              ),
+            return const EmptyState(
+              icon: Icons.quiz_outlined,
+              message: 'No questions available for this topic yet.',
             );
           }
           return ListView.separated(
@@ -59,6 +56,13 @@ class _QuestionTile extends StatelessWidget {
     return Card(
       child: ExpansionTile(
         title: Text('${index + 1}. ${question.text}'),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            BookmarkButton(questionServerId: question.serverId),
+            const Icon(Icons.expand_more, color: AppColors.textSecondary),
+          ],
+        ),
         childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         expandedCrossAxisAlignment: CrossAxisAlignment.start,
         children: [

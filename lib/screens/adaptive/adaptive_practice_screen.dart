@@ -31,7 +31,12 @@ class _AdaptivePracticeScreenState
           .requestAdaptiveQuiz();
       if (!mounted) return;
       Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => QuizScreen(quiz: result.quiz)),
+        MaterialPageRoute(
+          builder: (_) => QuizScreen.withQuestions(
+            quiz: result.quiz,
+            questions: result.questions,
+          ),
+        ),
       );
     } catch (e) {
       if (!mounted) return;
@@ -69,8 +74,9 @@ class _AdaptivePracticeScreenState
                     Text(
                       'Practice My Weak Topics',
                       textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.titleLarge
-                          ?.copyWith(fontWeight: FontWeight.w700),
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                     const SizedBox(height: 8),
                     const Text(

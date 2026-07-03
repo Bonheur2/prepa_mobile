@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../models/subject.dart';
 import '../../providers/content_providers.dart';
 import '../../theme/app_colors.dart';
+import '../../widgets/empty_state.dart';
 import 'topic_list_screen.dart';
 
 /// Reads only from Isar via subjectsProvider — works fully offline.
@@ -21,15 +22,10 @@ class SubjectListScreen extends ConsumerWidget {
         error: (error, _) => Center(child: Text('Error: $error')),
         data: (subjects) {
           if (subjects.isEmpty) {
-            return const Center(
-              child: Padding(
-                padding: EdgeInsets.all(24),
-                child: Text(
+            return const EmptyState(
+              icon: Icons.menu_book_outlined,
+              message:
                   'No subjects downloaded yet. Connect to the internet once to sync your curriculum.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: AppColors.textSecondary),
-                ),
-              ),
             );
           }
           return ListView.separated(
@@ -54,7 +50,7 @@ class _SubjectCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       child: InkWell(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.zero,
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute(builder: (_) => TopicListScreen(subject: subject)),
         ),
@@ -67,7 +63,7 @@ class _SubjectCard extends StatelessWidget {
                 height: 44,
                 decoration: BoxDecoration(
                   color: AppColors.primaryBlueLight.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.zero,
                 ),
                 alignment: Alignment.center,
                 child: const Icon(

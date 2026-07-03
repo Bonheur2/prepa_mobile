@@ -24,8 +24,8 @@ class StudentDetailScreen extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, _) => Center(child: Text('Error: $error')),
         data: (detail) {
-          final gaps = (detail['weak_topics'] ?? detail['gaps'] ?? [])
-              as List<dynamic>;
+          final gaps =
+              (detail['weak_topics'] ?? detail['gaps'] ?? []) as List<dynamic>;
           final quizzesTaken =
               detail['quizzes_taken'] ?? detail['attempts_count'];
           final overallMastery = detail['mastery'] ?? detail['average_score'];
@@ -82,7 +82,9 @@ class StudentDetailScreen extends ConsumerWidget {
                           : gap.toString(),
                     ),
                     subtitle: gap is Map && gap['mastery'] != null
-                        ? Text('Mastery: ${((gap['mastery'] as num) * 100).round()}%')
+                        ? Text(
+                            'Mastery: ${((gap['mastery'] as num) * 100).round()}%',
+                          )
                         : null,
                   ),
                 ),

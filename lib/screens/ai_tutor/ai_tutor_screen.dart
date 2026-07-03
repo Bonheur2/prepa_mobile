@@ -164,7 +164,7 @@ class _ChatBubble extends StatelessWidget {
         decoration: BoxDecoration(
           color: isUser ? AppColors.primaryBlue : AppColors.surface,
           border: isUser ? null : Border.all(color: AppColors.border),
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.zero,
         ),
         child: Text(
           message.content,
