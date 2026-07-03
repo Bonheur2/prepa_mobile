@@ -24,13 +24,17 @@ class GoldCtaButton extends StatelessWidget {
       disabledBackgroundColor: AppColors.border,
       disabledForegroundColor: AppColors.textSecondary,
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.zero),
       textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
       overlayColor: AppColors.goldDark.withValues(alpha: 0.2),
     );
 
     if (icon == null) {
-      return ElevatedButton(onPressed: onPressed, style: style, child: Text(label));
+      return ElevatedButton(
+        onPressed: onPressed,
+        style: style,
+        child: Text(label),
+      );
     }
     return ElevatedButton.icon(
       onPressed: onPressed,

@@ -14,8 +14,13 @@ class AuthNotifier extends AsyncNotifier<User?> {
     final user = await repo.currentUser();
     if (user != null) {
       // Resume the reconnect-triggered sync cycle for an already-signed-in
-      // session (e.g. app restart).
-      ref.read(syncServiceProvider).start();
+      // session (e.g. app restart) — unless it's a demo session, which has
+      // no real backend to sync with.
+      if (await repo.isDemo()) {
+        ref.read(syncServiceProvider).enterDemoMode();
+      } else {
+        ref.read(syncServiceProvider).start();
+      }
     }
     return user;
   }
@@ -23,10 +28,13 @@ class AuthNotifier extends AsyncNotifier<User?> {
   Future<void> login({required String email, required String password}) async {
     state = const AsyncLoading();
     state = await AsyncValue.guard(() async {
-      final user = await ref
-          .read(authRepositoryProvider)
-          .login(email: email, password: password);
-      await ref.read(syncServiceProvider).start();
+      final repo = ref.read(authRepositoryProvider);
+      final user = await repo.login(email: email, password: password);
+      if (await repo.isDemo()) {
+        ref.read(syncServiceProvider).enterDemoMode();
+      } else {
+        await ref.read(syncServiceProvider).start();
+      }
       return user;
     });
   }
@@ -65,3 +73,11 @@ class AuthNotifier extends AsyncNotifier<User?> {
 final authProvider = AsyncNotifierProvider<AuthNotifier, User?>(
   AuthNotifier.new,
 );
+
+/// Whether the signed-in session is the offline demo (vs a real backend
+/// account). Re-evaluated whenever [authProvider] changes so it stays in
+/// sync across login/logout.
+final isDemoSessionProvider = FutureProvider<bool>((ref) async {
+  ref.watch(authProvider);
+  return ref.watch(authRepositoryProvider).isDemo();
+});

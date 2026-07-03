@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../providers/auth_provider.dart';
+import '../../services/demo_data.dart';
 import '../../theme/app_colors.dart';
+import '../../widgets/loading_button.dart';
+import '../../widgets/prepa_logo.dart';
 import 'register_screen.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
@@ -35,6 +38,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         );
   }
 
+  void _loginAsDemo(String email) {
+    ref
+        .read(authProvider.notifier)
+        .login(email: email, password: DemoData.password);
+  }
+
   @override
   Widget build(BuildContext context) {
     final authState = ref.watch(authProvider);
@@ -42,9 +51,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
     ref.listen(authProvider, (previous, next) {
       if (next.hasError && !next.isLoading) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(next.error.toString())),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(next.error.toString())));
       }
     });
 
@@ -60,7 +69,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const _PrepaLogo(),
+                    const PrepaLogo(),
                     const SizedBox(height: 32),
                     Text(
                       'Welcome back',
@@ -112,18 +121,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       onFieldSubmitted: (_) => _submit(),
                     ),
                     const SizedBox(height: 24),
-                    ElevatedButton(
-                      onPressed: isLoading ? null : _submit,
-                      child: isLoading
-                          ? const SizedBox(
-                              width: 20,
-                              height: 20,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: Colors.white,
-                              ),
-                            )
-                          : const Text('Log In'),
+                    LoadingButton(
+                      label: 'Log In',
+                      isLoading: isLoading,
+                      onPressed: _submit,
                     ),
                     const SizedBox(height: 16),
                     TextButton(
@@ -136,6 +137,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             ),
                       child: const Text("Don't have an account? Register"),
                     ),
+                    const SizedBox(height: 24),
+                    _DemoLoginPanel(
+                      isLoading: isLoading,
+                      onDemoStudent: () => _loginAsDemo(DemoData.studentEmail),
+                      onDemoTeacher: () => _loginAsDemo(DemoData.teacherEmail),
+                    ),
                   ],
                 ),
               ),
@@ -147,41 +154,78 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   }
 }
 
-class _PrepaLogo extends StatelessWidget {
-  const _PrepaLogo();
+/// Backend-down escape hatch: seeds the app with local sample content and
+/// signs in without any network call. The credentials are shown so the same
+/// flow also works by typing them into the form above.
+class _DemoLoginPanel extends StatelessWidget {
+  final bool isLoading;
+  final VoidCallback onDemoStudent;
+  final VoidCallback onDemoTeacher;
+
+  const _DemoLoginPanel({
+    required this.isLoading,
+    required this.onDemoStudent,
+    required this.onDemoTeacher,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Container(
-          width: 72,
-          height: 72,
-          decoration: const BoxDecoration(
-            color: AppColors.primaryBlue,
-            shape: BoxShape.circle,
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.background,
+        borderRadius: BorderRadius.zero,
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: const [
+              Icon(
+                Icons.science_outlined,
+                size: 18,
+                color: AppColors.textSecondary,
+              ),
+              SizedBox(width: 8),
+              Text(
+                'No backend? Try the demo',
+                style: TextStyle(
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.textSecondary,
+                ),
+              ),
+            ],
           ),
-          alignment: Alignment.center,
-          child: const Text(
-            'P',
-            style: TextStyle(
-              color: AppColors.gold,
-              fontSize: 36,
-              fontWeight: FontWeight.w800,
+          const SizedBox(height: 4),
+          Text(
+            'Student: ${DemoData.studentEmail} / ${DemoData.password}\n'
+            'Teacher: ${DemoData.teacherEmail} / ${DemoData.password}',
+            style: const TextStyle(
+              fontSize: 12,
+              color: AppColors.textSecondary,
             ),
           ),
-        ),
-        const SizedBox(height: 12),
-        const Text(
-          'PREPA',
-          style: TextStyle(
-            fontSize: 22,
-            fontWeight: FontWeight.w800,
-            color: AppColors.primaryBlue,
-            letterSpacing: 1.2,
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: isLoading ? null : onDemoStudent,
+                  child: const Text('Demo: Student'),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: isLoading ? null : onDemoTeacher,
+                  child: const Text('Demo: Teacher'),
+                ),
+              ),
+            ],
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

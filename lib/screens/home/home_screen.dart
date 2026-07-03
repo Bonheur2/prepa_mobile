@@ -5,9 +5,9 @@ import '../../providers/auth_provider.dart';
 import '../../providers/content_providers.dart';
 import '../../theme/app_colors.dart';
 import '../../widgets/gold_cta_button.dart';
+import '../../widgets/streak_calendar_card.dart';
 import '../../widgets/sync_status_indicator.dart';
 import '../adaptive/adaptive_practice_screen.dart';
-import '../ai_tutor/ai_tutor_screen.dart';
 import '../subjects/subject_list_screen.dart';
 import '../subjects/topic_list_screen.dart';
 
@@ -22,26 +22,31 @@ class HomeScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('PREPA'),
-        actions: [
-          const Padding(
-            padding: EdgeInsets.only(right: 12),
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset('assets/images/logo.png', width: 28, height: 28),
+            const SizedBox(width: 10),
+            const Text('PREPA'),
+          ],
+        ),
+        actions: const [
+          Padding(
+            padding: EdgeInsets.only(right: 16),
             child: Center(child: SyncStatusIndicator()),
-          ),
-          IconButton(
-            icon: const Icon(Icons.logout),
-            tooltip: 'Log out',
-            onPressed: () => ref.read(authProvider.notifier).logout(),
           ),
         ],
       ),
       body: RefreshIndicator(
-        onRefresh: () async => ref.invalidate(continueActivityProvider),
+        onRefresh: () async {
+          ref.invalidate(continueActivityProvider);
+          ref.invalidate(practiceStreakProvider);
+        },
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
             Text(
-              'Hi${user != null ? ', ${user.name.split(' ').first}' : ''} 👋',
+              'Hi${user != null ? ', ${user.name.split(' ').first}' : ''}',
               style: Theme.of(
                 context,
               ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
@@ -61,7 +66,7 @@ class HomeScreen extends ConsumerWidget {
                 if (activity == null) return const SizedBox.shrink();
                 return Card(
                   child: InkWell(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.zero,
                     onTap: () => Navigator.of(context).push(
                       MaterialPageRoute(
                         builder: (_) =>
@@ -111,15 +116,21 @@ class HomeScreen extends ConsumerWidget {
               children: [
                 Text(
                   'Subjects',
-                  style: Theme.of(
-                    context,
-                  ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 TextButton(
                   onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const SubjectListScreen()),
+                    MaterialPageRoute(
+                      builder: (_) => const SubjectListScreen(),
+                    ),
                   ),
-                  child: const Text('See all'),
+                  child: Text(
+                    subjectsAsync.valueOrNull != null
+                        ? 'See all (${subjectsAsync.valueOrNull!.length})'
+                        : 'See all',
+                  ),
                 ),
               ],
             ),
@@ -157,7 +168,9 @@ class HomeScreen extends ConsumerWidget {
                 );
               },
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 20),
+            const StreakCalendarCard(),
+            const SizedBox(height: 16),
             GoldCtaButton(
               label: 'Practice My Weak Topics',
               icon: Icons.auto_graph,
@@ -166,14 +179,6 @@ class HomeScreen extends ConsumerWidget {
                   builder: (_) => const AdaptivePracticeScreen(),
                 ),
               ),
-            ),
-            const SizedBox(height: 12),
-            OutlinedButton.icon(
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => const AiTutorScreen()),
-              ),
-              icon: const Icon(Icons.chat_bubble_outline),
-              label: const Text('Ask AI Tutor'),
             ),
           ],
         ),

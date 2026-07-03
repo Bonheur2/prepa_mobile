@@ -5,10 +5,10 @@ import 'models/user.dart';
 import 'providers/auth_provider.dart';
 import 'providers/core_providers.dart';
 import 'screens/auth/login_screen.dart';
-import 'screens/home/home_screen.dart';
 import 'screens/teacher/teacher_dashboard_screen.dart';
 import 'services/isar_service.dart';
 import 'theme/app_theme.dart';
+import 'widgets/student_shell.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -49,16 +49,14 @@ class AuthGate extends ConsumerWidget {
     final authState = ref.watch(authProvider);
 
     return authState.when(
-      loading: () => const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      ),
-      error: (error, _) => Scaffold(
-        body: Center(child: Text('Something went wrong: $error')),
-      ),
+      loading: () =>
+          const Scaffold(body: Center(child: CircularProgressIndicator())),
+      error: (error, _) =>
+          Scaffold(body: Center(child: Text('Something went wrong: $error'))),
       data: (user) {
         if (user == null) return const LoginScreen();
         return switch (user.role) {
-          UserRole.student => const HomeScreen(),
+          UserRole.student => const StudentShell(),
           UserRole.teacher || UserRole.admin => const TeacherDashboardScreen(),
         };
       },

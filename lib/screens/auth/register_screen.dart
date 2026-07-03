@@ -3,9 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../providers/auth_provider.dart';
 import '../../theme/app_colors.dart';
+import '../../widgets/prepa_logo.dart';
 
 /// Self-signup is student-only — teacher/admin accounts are provisioned
-/// separately, so there is no role selector here.
+/// separately, so there is no role selector here. Styled to match
+/// LoginScreen (no app bar, centered logo, same heading/subtitle rhythm)
+/// since they're two views of the same auth flow.
 class RegisterScreen extends ConsumerStatefulWidget {
   const RegisterScreen({super.key});
 
@@ -20,6 +23,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   final _passwordController = TextEditingController();
   final _schoolController = TextEditingController();
   String _level = 'O-Level';
+  bool _obscurePassword = true;
+  String _password = '';
 
   @override
   void dispose() {
@@ -28,6 +33,16 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     _passwordController.dispose();
     _schoolController.dispose();
     super.dispose();
+  }
+
+  int _strengthLevel(String pw) {
+    if (pw.length < 6) return 0;
+    var score = 1;
+    if (pw.length >= 8) score++;
+    if (pw.contains(RegExp(r'[A-Z]'))) score++;
+    if (pw.contains(RegExp(r'[0-9]'))) score++;
+    if (pw.contains(RegExp(r'[^A-Za-z0-9]'))) score++;
+    return score;
   }
 
   void _submit() {
@@ -59,7 +74,6 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     });
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Create Account')),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -71,11 +85,24 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    const PrepaLogo(),
+                    const SizedBox(height: 32),
+                    Text(
+                      'Create your account',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.headlineSmall
+                          ?.copyWith(fontWeight: FontWeight.w700),
+                    ),
+                    const SizedBox(height: 8),
+                    const Text(
+                      'Start your REB exam preparation journey.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: AppColors.textSecondary),
+                    ),
+                    const SizedBox(height: 32),
                     TextFormField(
                       controller: _nameController,
-                      decoration: const InputDecoration(
-                        labelText: 'Full name',
-                      ),
+                      decoration: const InputDecoration(labelText: 'Full name'),
                       validator: (value) => (value == null || value.isEmpty)
                           ? 'Enter your name'
                           : null,
@@ -95,9 +122,20 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     const SizedBox(height: 16),
                     TextFormField(
                       controller: _passwordController,
-                      obscureText: true,
-                      decoration: const InputDecoration(
+                      obscureText: _obscurePassword,
+                      onChanged: (v) => setState(() => _password = v),
+                      decoration: InputDecoration(
                         labelText: 'Password',
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                            _obscurePassword
+                                ? Icons.visibility_outlined
+                                : Icons.visibility_off_outlined,
+                          ),
+                          onPressed: () => setState(
+                            () => _obscurePassword = !_obscurePassword,
+                          ),
+                        ),
                       ),
                       validator: (value) {
                         if (value == null || value.length < 6) {
@@ -106,6 +144,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                         return null;
                       },
                     ),
+                    if (_password.isNotEmpty) ...[
+                      const SizedBox(height: 8),
+                      _PasswordStrengthBar(level: _strengthLevel(_password)),
+                    ],
                     const SizedBox(height: 16),
                     DropdownButtonFormField<String>(
                       initialValue: _level,
@@ -153,6 +195,13 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                         color: AppColors.textSecondary,
                       ),
                     ),
+                    const SizedBox(height: 16),
+                    TextButton(
+                      onPressed: isLoading
+                          ? null
+                          : () => Navigator.of(context).pop(),
+                      child: const Text('Already have an account? Log in'),
+                    ),
                   ],
                 ),
               ),
@@ -160,6 +209,45 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _PasswordStrengthBar extends StatelessWidget {
+  final int level;
+
+  const _PasswordStrengthBar({required this.level});
+
+  @override
+  Widget build(BuildContext context) {
+    final (Color color, String label) = switch (level) {
+      0 || 1 => (AppColors.error, 'Weak'),
+      2 => (AppColors.warning, 'Fair'),
+      3 => (AppColors.warning, 'Good'),
+      _ => (AppColors.success, 'Strong'),
+    };
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            for (var i = 1; i <= 4; i++)
+              Expanded(
+                child: Container(
+                  height: 4,
+                  margin: EdgeInsets.only(right: i < 4 ? 4 : 0),
+                  color: i <= level ? color : AppColors.border,
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        Text(
+          label,
+          style: TextStyle(fontSize: 11, color: color),
+        ),
+      ],
     );
   }
 }
