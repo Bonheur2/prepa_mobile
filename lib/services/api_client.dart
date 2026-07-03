@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 
 import 'api_exception.dart';
+import 'demo_data.dart';
 import 'secure_storage_service.dart';
 
 /// Default matches the backend's local dev port; override per-build with
@@ -45,7 +46,10 @@ class ApiClient {
     );
   }
 
-  Future<T> _run<T>(Future<Response> Function() call, T Function(dynamic data) map) async {
+  Future<T> _run<T>(
+    Future<Response> Function() call,
+    T Function(dynamic data) map,
+  ) async {
     try {
       final response = await call();
       return map(response.data);
@@ -112,9 +116,7 @@ class ApiClient {
     );
   }
 
-  Future<Map<String, dynamic>> syncPush(
-    List<Map<String, dynamic>> attempts,
-  ) {
+  Future<Map<String, dynamic>> syncPush(List<Map<String, dynamic>> attempts) {
     return _run(
       () => _dio.post('/sync/push', data: {'attempts': attempts}),
       (data) => data as Map<String, dynamic>,
@@ -144,10 +146,7 @@ class ApiClient {
   // ---- Content ----
 
   Future<List<dynamic>> getSubjects() {
-    return _run(
-      () => _dio.get('/subjects'),
-      (data) => data as List<dynamic>,
-    );
+    return _run(() => _dio.get('/subjects'), (data) => data as List<dynamic>);
   }
 
   Future<List<dynamic>> getTopics({required String subjectId}) {
@@ -170,10 +169,23 @@ class ApiClient {
 
   // ---- Adaptive practice ----
 
+  /// Adaptive selection and the whole teacher dashboard are always
+  /// server-driven — there's no local cache to fall back on offline, so a
+  /// demo session (identified by its sentinel token) is served canned data
+  /// here instead of hitting the network at all.
+  Future<bool> _isDemoSession() async =>
+      await _secureStorage.readToken() == DemoData.token;
+
   Future<Map<String, dynamic>> adaptiveQuiz({
     String? subjectId,
     int? questionCount,
-  }) {
+  }) async {
+    if (await _isDemoSession()) {
+      return DemoData.adaptiveQuiz(
+        subjectId: subjectId,
+        questionCount: questionCount,
+      );
+    }
     return _run(
       () => _dio.post(
         '/quizzes/adaptive',
@@ -188,7 +200,10 @@ class ApiClient {
 
   // ---- Teacher/Admin dashboard ----
 
-  Future<List<dynamic>> dashboardStudents({String? level}) {
+  Future<List<dynamic>> dashboardStudents({String? level}) async {
+    if (await _isDemoSession()) {
+      return DemoData.dashboardStudents(level: level);
+    }
     return _run(
       () => _dio.get(
         '/dashboard/students',
@@ -198,20 +213,24 @@ class ApiClient {
     );
   }
 
-  Future<Map<String, dynamic>> dashboardStudentDetail(String id) {
+  Future<Map<String, dynamic>> dashboardStudentDetail(String id) async {
+    if (await _isDemoSession()) {
+      return DemoData.dashboardStudentDetail(id);
+    }
     return _run(
       () => _dio.get('/dashboard/students/$id'),
       (data) => data as Map<String, dynamic>,
     );
   }
 
-  Future<List<dynamic>> dashboardGaps({String? subjectId}) {
+  Future<List<dynamic>> dashboardGaps({String? subjectId}) async {
+    if (await _isDemoSession()) {
+      return DemoData.dashboardGaps(subjectId: subjectId);
+    }
     return _run(
       () => _dio.get(
         '/dashboard/gaps',
-        queryParameters: subjectId != null
-            ? {'subject_id': subjectId}
-            : null,
+        queryParameters: subjectId != null ? {'subject_id': subjectId} : null,
       ),
       (data) => data as List<dynamic>,
     );

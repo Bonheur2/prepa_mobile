@@ -17,11 +17,7 @@ const QuizQuestionSchema = CollectionSchema(
   name: r'QuizQuestion',
   id: 6768406734576234344,
   properties: {
-    r'order': PropertySchema(
-      id: 0,
-      name: r'order',
-      type: IsarType.long,
-    ),
+    r'order': PropertySchema(id: 0, name: r'order', type: IsarType.long),
     r'questionServerId': PropertySchema(
       id: 1,
       name: r'questionServerId',
@@ -36,7 +32,7 @@ const QuizQuestionSchema = CollectionSchema(
       id: 3,
       name: r'serverId',
       type: IsarType.string,
-    )
+    ),
   },
   estimateSize: _quizQuestionEstimateSize,
   serialize: _quizQuestionSerialize,
@@ -54,7 +50,7 @@ const QuizQuestionSchema = CollectionSchema(
           name: r'serverId',
           type: IndexType.hash,
           caseSensitive: true,
-        )
+        ),
       ],
     ),
     r'quizServerId': IndexSchema(
@@ -67,7 +63,7 @@ const QuizQuestionSchema = CollectionSchema(
           name: r'quizServerId',
           type: IndexType.hash,
           caseSensitive: true,
-        )
+        ),
       ],
     ),
     r'questionServerId': IndexSchema(
@@ -80,9 +76,9 @@ const QuizQuestionSchema = CollectionSchema(
           name: r'questionServerId',
           type: IndexType.hash,
           caseSensitive: true,
-        )
+        ),
       ],
-    )
+    ),
   },
   links: {},
   embeddedSchemas: {},
@@ -160,7 +156,10 @@ List<IsarLinkBase<dynamic>> _quizQuestionGetLinks(QuizQuestion object) {
 }
 
 void _quizQuestionAttach(
-    IsarCollection<dynamic> col, Id id, QuizQuestion object) {
+  IsarCollection<dynamic> col,
+  Id id,
+  QuizQuestion object,
+) {
   object.id = id;
 }
 
@@ -213,8 +212,10 @@ extension QuizQuestionByIndex on IsarCollection<QuizQuestion> {
     return putAllByIndex(r'serverId', objects);
   }
 
-  List<Id> putAllByServerIdSync(List<QuizQuestion> objects,
-      {bool saveLinks = true}) {
+  List<Id> putAllByServerIdSync(
+    List<QuizQuestion> objects, {
+    bool saveLinks = true,
+  }) {
     return putAllByIndexSync(r'serverId', objects, saveLinks: saveLinks);
   }
 }
@@ -232,15 +233,13 @@ extension QuizQuestionQueryWhere
     on QueryBuilder<QuizQuestion, QuizQuestion, QWhereClause> {
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterWhereClause> idEqualTo(Id id) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: id,
-        upper: id,
-      ));
+      return query.addWhereClause(IdWhereClause.between(lower: id, upper: id));
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterWhereClause> idNotEqualTo(
-      Id id) {
+    Id id,
+  ) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
@@ -263,8 +262,9 @@ extension QuizQuestionQueryWhere
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterWhereClause> idGreaterThan(
-      Id id,
-      {bool include = false}) {
+    Id id, {
+    bool include = false,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.greaterThan(lower: id, includeLower: include),
@@ -272,8 +272,10 @@ extension QuizQuestionQueryWhere
     });
   }
 
-  QueryBuilder<QuizQuestion, QuizQuestion, QAfterWhereClause> idLessThan(Id id,
-      {bool include = false}) {
+  QueryBuilder<QuizQuestion, QuizQuestion, QAfterWhereClause> idLessThan(
+    Id id, {
+    bool include = false,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.lessThan(upper: id, includeUpper: include),
@@ -288,146 +290,176 @@ extension QuizQuestionQueryWhere
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: lowerId,
-        includeLower: includeLower,
-        upper: upperId,
-        includeUpper: includeUpper,
-      ));
+      return query.addWhereClause(
+        IdWhereClause.between(
+          lower: lowerId,
+          includeLower: includeLower,
+          upper: upperId,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterWhereClause> serverIdEqualTo(
-      String serverId) {
+    String serverId,
+  ) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.equalTo(
-        indexName: r'serverId',
-        value: [serverId],
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.equalTo(indexName: r'serverId', value: [serverId]),
+      );
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterWhereClause>
-      serverIdNotEqualTo(String serverId) {
+  serverIdNotEqualTo(String serverId) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'serverId',
-              lower: [],
-              upper: [serverId],
-              includeUpper: false,
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'serverId',
-              lower: [serverId],
-              includeLower: false,
-              upper: [],
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'serverId',
+                lower: [],
+                upper: [serverId],
+                includeUpper: false,
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'serverId',
+                lower: [serverId],
+                includeLower: false,
+                upper: [],
+              ),
+            );
       } else {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'serverId',
-              lower: [serverId],
-              includeLower: false,
-              upper: [],
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'serverId',
-              lower: [],
-              upper: [serverId],
-              includeUpper: false,
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'serverId',
+                lower: [serverId],
+                includeLower: false,
+                upper: [],
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'serverId',
+                lower: [],
+                upper: [serverId],
+                includeUpper: false,
+              ),
+            );
       }
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterWhereClause>
-      quizServerIdEqualTo(String quizServerId) {
+  quizServerIdEqualTo(String quizServerId) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.equalTo(
-        indexName: r'quizServerId',
-        value: [quizServerId],
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.equalTo(
+          indexName: r'quizServerId',
+          value: [quizServerId],
+        ),
+      );
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterWhereClause>
-      quizServerIdNotEqualTo(String quizServerId) {
+  quizServerIdNotEqualTo(String quizServerId) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'quizServerId',
-              lower: [],
-              upper: [quizServerId],
-              includeUpper: false,
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'quizServerId',
-              lower: [quizServerId],
-              includeLower: false,
-              upper: [],
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'quizServerId',
+                lower: [],
+                upper: [quizServerId],
+                includeUpper: false,
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'quizServerId',
+                lower: [quizServerId],
+                includeLower: false,
+                upper: [],
+              ),
+            );
       } else {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'quizServerId',
-              lower: [quizServerId],
-              includeLower: false,
-              upper: [],
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'quizServerId',
-              lower: [],
-              upper: [quizServerId],
-              includeUpper: false,
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'quizServerId',
+                lower: [quizServerId],
+                includeLower: false,
+                upper: [],
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'quizServerId',
+                lower: [],
+                upper: [quizServerId],
+                includeUpper: false,
+              ),
+            );
       }
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterWhereClause>
-      questionServerIdEqualTo(String questionServerId) {
+  questionServerIdEqualTo(String questionServerId) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.equalTo(
-        indexName: r'questionServerId',
-        value: [questionServerId],
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.equalTo(
+          indexName: r'questionServerId',
+          value: [questionServerId],
+        ),
+      );
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterWhereClause>
-      questionServerIdNotEqualTo(String questionServerId) {
+  questionServerIdNotEqualTo(String questionServerId) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'questionServerId',
-              lower: [],
-              upper: [questionServerId],
-              includeUpper: false,
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'questionServerId',
-              lower: [questionServerId],
-              includeLower: false,
-              upper: [],
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'questionServerId',
+                lower: [],
+                upper: [questionServerId],
+                includeUpper: false,
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'questionServerId',
+                lower: [questionServerId],
+                includeLower: false,
+                upper: [],
+              ),
+            );
       } else {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'questionServerId',
-              lower: [questionServerId],
-              includeLower: false,
-              upper: [],
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'questionServerId',
-              lower: [],
-              upper: [questionServerId],
-              includeUpper: false,
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'questionServerId',
+                lower: [questionServerId],
+                includeLower: false,
+                upper: [],
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'questionServerId',
+                lower: [],
+                upper: [questionServerId],
+                includeUpper: false,
+              ),
+            );
       }
     });
   }
@@ -436,12 +468,12 @@ extension QuizQuestionQueryWhere
 extension QuizQuestionQueryFilter
     on QueryBuilder<QuizQuestion, QuizQuestion, QFilterCondition> {
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition> idEqualTo(
-      Id value) {
+    Id value,
+  ) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'id', value: value),
+      );
     });
   }
 
@@ -450,11 +482,13 @@ extension QuizQuestionQueryFilter
     bool include = false,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
@@ -463,11 +497,13 @@ extension QuizQuestionQueryFilter
     bool include = false,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
@@ -478,37 +514,38 @@ extension QuizQuestionQueryFilter
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'id',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'id',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition> orderEqualTo(
-      int value) {
+    int value,
+  ) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'order',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'order', value: value),
+      );
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
-      orderGreaterThan(
-    int value, {
-    bool include = false,
-  }) {
+  orderGreaterThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'order',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'order',
+          value: value,
+        ),
+      );
     });
   }
 
@@ -517,11 +554,13 @@ extension QuizQuestionQueryFilter
     bool include = false,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'order',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'order',
+          value: value,
+        ),
+      );
     });
   }
 
@@ -532,64 +571,69 @@ extension QuizQuestionQueryFilter
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'order',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'order',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
-      questionServerIdEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  questionServerIdEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'questionServerId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'questionServerId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
-      questionServerIdGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'questionServerId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
-      questionServerIdLessThan(
+  questionServerIdGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'questionServerId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'questionServerId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
-      questionServerIdBetween(
+  questionServerIdLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'questionServerId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
+  questionServerIdBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -597,135 +641,140 @@ extension QuizQuestionQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'questionServerId',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'questionServerId',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
-      questionServerIdStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  questionServerIdStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'questionServerId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'questionServerId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
-      questionServerIdEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  questionServerIdEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'questionServerId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'questionServerId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
-      questionServerIdContains(String value, {bool caseSensitive = true}) {
+  questionServerIdContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'questionServerId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'questionServerId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
-      questionServerIdMatches(String pattern, {bool caseSensitive = true}) {
+  questionServerIdMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'questionServerId',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'questionServerId',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
-      questionServerIdIsEmpty() {
+  questionServerIdIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'questionServerId',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'questionServerId', value: ''),
+      );
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
-      questionServerIdIsNotEmpty() {
+  questionServerIdIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'questionServerId',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'questionServerId', value: ''),
+      );
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
-      quizServerIdEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  quizServerIdEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'quizServerId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'quizServerId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
-      quizServerIdGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'quizServerId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
-      quizServerIdLessThan(
+  quizServerIdGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'quizServerId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'quizServerId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
-      quizServerIdBetween(
+  quizServerIdLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'quizServerId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
+  quizServerIdBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -733,135 +782,140 @@ extension QuizQuestionQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'quizServerId',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'quizServerId',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
-      quizServerIdStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  quizServerIdStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'quizServerId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'quizServerId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
-      quizServerIdEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  quizServerIdEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'quizServerId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'quizServerId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
-      quizServerIdContains(String value, {bool caseSensitive = true}) {
+  quizServerIdContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'quizServerId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'quizServerId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
-      quizServerIdMatches(String pattern, {bool caseSensitive = true}) {
+  quizServerIdMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'quizServerId',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'quizServerId',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
-      quizServerIdIsEmpty() {
+  quizServerIdIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'quizServerId',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'quizServerId', value: ''),
+      );
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
-      quizServerIdIsNotEmpty() {
+  quizServerIdIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'quizServerId',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'quizServerId', value: ''),
+      );
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
-      serverIdEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  serverIdEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'serverId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'serverId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
-      serverIdGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'serverId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
-      serverIdLessThan(
+  serverIdGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'serverId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'serverId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
-      serverIdBetween(
+  serverIdLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'serverId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
+  serverIdBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -869,84 +923,86 @@ extension QuizQuestionQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'serverId',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'serverId',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
-      serverIdStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  serverIdStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'serverId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'serverId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
-      serverIdEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  serverIdEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'serverId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'serverId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
-      serverIdContains(String value, {bool caseSensitive = true}) {
+  serverIdContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'serverId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'serverId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
-      serverIdMatches(String pattern, {bool caseSensitive = true}) {
+  serverIdMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'serverId',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'serverId',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
-      serverIdIsEmpty() {
+  serverIdIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'serverId',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'serverId', value: ''),
+      );
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterFilterCondition>
-      serverIdIsNotEmpty() {
+  serverIdIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'serverId',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'serverId', value: ''),
+      );
     });
   }
 }
@@ -972,14 +1028,14 @@ extension QuizQuestionQuerySortBy
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterSortBy>
-      sortByQuestionServerId() {
+  sortByQuestionServerId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'questionServerId', Sort.asc);
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterSortBy>
-      sortByQuestionServerIdDesc() {
+  sortByQuestionServerIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'questionServerId', Sort.desc);
     });
@@ -992,7 +1048,7 @@ extension QuizQuestionQuerySortBy
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterSortBy>
-      sortByQuizServerIdDesc() {
+  sortByQuizServerIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'quizServerId', Sort.desc);
     });
@@ -1038,14 +1094,14 @@ extension QuizQuestionQuerySortThenBy
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterSortBy>
-      thenByQuestionServerId() {
+  thenByQuestionServerId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'questionServerId', Sort.asc);
     });
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterSortBy>
-      thenByQuestionServerIdDesc() {
+  thenByQuestionServerIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'questionServerId', Sort.desc);
     });
@@ -1058,7 +1114,7 @@ extension QuizQuestionQuerySortThenBy
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QAfterSortBy>
-      thenByQuizServerIdDesc() {
+  thenByQuizServerIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'quizServerId', Sort.desc);
     });
@@ -1086,22 +1142,26 @@ extension QuizQuestionQueryWhereDistinct
   }
 
   QueryBuilder<QuizQuestion, QuizQuestion, QDistinct>
-      distinctByQuestionServerId({bool caseSensitive = true}) {
+  distinctByQuestionServerId({bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addDistinctBy(r'questionServerId',
-          caseSensitive: caseSensitive);
+      return query.addDistinctBy(
+        r'questionServerId',
+        caseSensitive: caseSensitive,
+      );
     });
   }
 
-  QueryBuilder<QuizQuestion, QuizQuestion, QDistinct> distinctByQuizServerId(
-      {bool caseSensitive = true}) {
+  QueryBuilder<QuizQuestion, QuizQuestion, QDistinct> distinctByQuizServerId({
+    bool caseSensitive = true,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'quizServerId', caseSensitive: caseSensitive);
     });
   }
 
-  QueryBuilder<QuizQuestion, QuizQuestion, QDistinct> distinctByServerId(
-      {bool caseSensitive = true}) {
+  QueryBuilder<QuizQuestion, QuizQuestion, QDistinct> distinctByServerId({
+    bool caseSensitive = true,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'serverId', caseSensitive: caseSensitive);
     });
@@ -1123,7 +1183,7 @@ extension QuizQuestionQueryProperty
   }
 
   QueryBuilder<QuizQuestion, String, QQueryOperations>
-      questionServerIdProperty() {
+  questionServerIdProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'questionServerId');
     });

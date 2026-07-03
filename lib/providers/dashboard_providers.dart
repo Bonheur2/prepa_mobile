@@ -13,9 +13,7 @@ final dashboardStudentsProvider = FutureProvider.autoDispose
 
 final dashboardStudentDetailProvider = FutureProvider.autoDispose
     .family<Map<String, dynamic>, String>((ref, studentId) {
-      return ref
-          .watch(dashboardRepositoryProvider)
-          .studentDetail(studentId);
+      return ref.watch(dashboardRepositoryProvider).studentDetail(studentId);
     });
 
 final dashboardGapsProvider = FutureProvider.autoDispose

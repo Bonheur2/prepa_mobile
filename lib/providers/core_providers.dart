@@ -5,6 +5,7 @@ import '../repositories/adaptive_repository.dart';
 import '../repositories/ai_tutor_repository.dart';
 import '../repositories/attempt_repository.dart';
 import '../repositories/auth_repository.dart';
+import '../repositories/bookmark_repository.dart';
 import '../repositories/content_repository.dart';
 import '../repositories/dashboard_repository.dart';
 import '../services/api_client.dart';
@@ -81,4 +82,8 @@ final adaptiveRepositoryProvider = Provider<AdaptiveRepository>((ref) {
     apiClient: ref.watch(apiClientProvider),
     isar: ref.watch(isarProvider),
   );
+});
+
+final bookmarkRepositoryProvider = Provider<BookmarkRepository>((ref) {
+  return BookmarkRepository(ref.watch(isarProvider));
 });

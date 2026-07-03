@@ -2,6 +2,7 @@ import 'package:isar/isar.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../models/attempt.dart';
+import '../models/bookmark.dart';
 import '../models/past_paper.dart';
 import '../models/question.dart';
 import '../models/quiz.dart';
@@ -27,6 +28,7 @@ class IsarService {
       QuizQuestionSchema,
       AttemptSchema,
       SyncMetaSchema,
+      BookmarkSchema,
     ], directory: dir.path);
     return _instance!;
   }

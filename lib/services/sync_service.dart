@@ -28,7 +28,24 @@ class SyncService {
   final ConnectivityService _connectivity;
 
   final _statusController = StreamController<SyncStatus>.broadcast();
-  Stream<SyncStatus> get statusStream => _statusController.stream;
+
+  // A plain broadcast stream only reaches listeners that are already
+  // subscribed at emission time — in demo mode `enterDemoMode()` fires its
+  // one-and-only status update before the UI has built (and started
+  // watching `syncStatusProvider`), so the indicator was stuck on
+  // "Starting…" forever. Caching the last status and replaying it to each
+  // new subscriber before forwarding live updates fixes that without
+  // pulling in a BehaviorSubject dependency.
+  SyncStatus? _lastStatus;
+  Stream<SyncStatus> get statusStream async* {
+    if (_lastStatus != null) yield _lastStatus!;
+    yield* _statusController.stream;
+  }
+
+  void _emit(SyncStatus status) {
+    _lastStatus = status;
+    _statusController.add(status);
+  }
 
   StreamSubscription<bool>? _connectivitySub;
   bool _wasOnline = true;
@@ -49,15 +66,24 @@ class SyncService {
       if (isOnline && !_wasOnline) {
         syncCycle();
       } else if (!isOnline) {
-        _statusController.add(SyncStatus.offline);
+        _emit(SyncStatus.offline);
       }
       _wasOnline = isOnline;
     });
     if (_wasOnline) {
       await syncCycle();
     } else {
-      _statusController.add(SyncStatus.offline);
+      _emit(SyncStatus.offline);
     }
+  }
+
+  /// Demo sessions have no real backend to talk to — content is seeded
+  /// directly into Isar at login instead. Skips the connectivity
+  /// subscription entirely so it never wastes a request against the (down)
+  /// backend, and reports "Offline" rather than "Sync failed" since that's
+  /// the honest, non-alarming way to describe "not talking to a server".
+  void enterDemoMode() {
+    _emit(SyncStatus.offline);
   }
 
   /// Stops watching connectivity (called on logout) without tearing down
@@ -76,14 +102,14 @@ class SyncService {
   /// Full download with no `last_sync` — used right after login to seed an
   /// empty local database.
   Future<void> initialFullSync() async {
-    _statusController.add(SyncStatus.syncing);
+    _emit(SyncStatus.syncing);
     try {
       final result = await _apiClient.syncPull();
       await _applyDeltas(result['deltas'] as Map<String, dynamic>? ?? {});
       await _storeTimestamp(result['server_timestamp'] as String?);
-      _statusController.add(SyncStatus.synced);
+      _emit(SyncStatus.synced);
     } catch (_) {
-      _statusController.add(SyncStatus.error);
+      _emit(SyncStatus.error);
       rethrow;
     }
   }
@@ -92,7 +118,7 @@ class SyncService {
   /// handled independently: a dropped connection mid-push must never
   /// discard unsynced attempts, and must not block picking up new content.
   Future<void> syncCycle() async {
-    _statusController.add(SyncStatus.syncing);
+    _emit(SyncStatus.syncing);
     var hadError = false;
 
     try {
@@ -110,7 +136,7 @@ class SyncService {
       hadError = true;
     }
 
-    _statusController.add(hadError ? SyncStatus.error : SyncStatus.synced);
+    _emit(hadError ? SyncStatus.error : SyncStatus.synced);
   }
 
   Future<void> _pushUnsyncedAttempts() async {

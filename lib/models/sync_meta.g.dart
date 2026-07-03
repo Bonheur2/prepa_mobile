@@ -21,7 +21,7 @@ const SyncMetaSchema = CollectionSchema(
       id: 0,
       name: r'lastSyncTimestamp',
       type: IsarType.string,
-    )
+    ),
   },
   estimateSize: _syncMetaEstimateSize,
   serialize: _syncMetaSerialize,
@@ -110,10 +110,7 @@ extension SyncMetaQueryWhereSort on QueryBuilder<SyncMeta, SyncMeta, QWhere> {
 extension SyncMetaQueryWhere on QueryBuilder<SyncMeta, SyncMeta, QWhereClause> {
   QueryBuilder<SyncMeta, SyncMeta, QAfterWhereClause> idEqualTo(Id id) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: id,
-        upper: id,
-      ));
+      return query.addWhereClause(IdWhereClause.between(lower: id, upper: id));
     });
   }
 
@@ -139,8 +136,10 @@ extension SyncMetaQueryWhere on QueryBuilder<SyncMeta, SyncMeta, QWhereClause> {
     });
   }
 
-  QueryBuilder<SyncMeta, SyncMeta, QAfterWhereClause> idGreaterThan(Id id,
-      {bool include = false}) {
+  QueryBuilder<SyncMeta, SyncMeta, QAfterWhereClause> idGreaterThan(
+    Id id, {
+    bool include = false,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.greaterThan(lower: id, includeLower: include),
@@ -148,8 +147,10 @@ extension SyncMetaQueryWhere on QueryBuilder<SyncMeta, SyncMeta, QWhereClause> {
     });
   }
 
-  QueryBuilder<SyncMeta, SyncMeta, QAfterWhereClause> idLessThan(Id id,
-      {bool include = false}) {
+  QueryBuilder<SyncMeta, SyncMeta, QAfterWhereClause> idLessThan(
+    Id id, {
+    bool include = false,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.lessThan(upper: id, includeUpper: include),
@@ -164,12 +165,14 @@ extension SyncMetaQueryWhere on QueryBuilder<SyncMeta, SyncMeta, QWhereClause> {
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: lowerId,
-        includeLower: includeLower,
-        upper: upperId,
-        includeUpper: includeUpper,
-      ));
+      return query.addWhereClause(
+        IdWhereClause.between(
+          lower: lowerId,
+          includeLower: includeLower,
+          upper: upperId,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 }
@@ -178,10 +181,9 @@ extension SyncMetaQueryFilter
     on QueryBuilder<SyncMeta, SyncMeta, QFilterCondition> {
   QueryBuilder<SyncMeta, SyncMeta, QAfterFilterCondition> idEqualTo(Id value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'id', value: value),
+      );
     });
   }
 
@@ -190,11 +192,13 @@ extension SyncMetaQueryFilter
     bool include = false,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
@@ -203,11 +207,13 @@ extension SyncMetaQueryFilter
     bool include = false,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
@@ -218,82 +224,87 @@ extension SyncMetaQueryFilter
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'id',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'id',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<SyncMeta, SyncMeta, QAfterFilterCondition>
-      lastSyncTimestampIsNull() {
+  lastSyncTimestampIsNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNull(
-        property: r'lastSyncTimestamp',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNull(property: r'lastSyncTimestamp'),
+      );
     });
   }
 
   QueryBuilder<SyncMeta, SyncMeta, QAfterFilterCondition>
-      lastSyncTimestampIsNotNull() {
+  lastSyncTimestampIsNotNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNotNull(
-        property: r'lastSyncTimestamp',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNotNull(property: r'lastSyncTimestamp'),
+      );
     });
   }
 
   QueryBuilder<SyncMeta, SyncMeta, QAfterFilterCondition>
-      lastSyncTimestampEqualTo(
-    String? value, {
-    bool caseSensitive = true,
-  }) {
+  lastSyncTimestampEqualTo(String? value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'lastSyncTimestamp',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'lastSyncTimestamp',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<SyncMeta, SyncMeta, QAfterFilterCondition>
-      lastSyncTimestampGreaterThan(
-    String? value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'lastSyncTimestamp',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<SyncMeta, SyncMeta, QAfterFilterCondition>
-      lastSyncTimestampLessThan(
+  lastSyncTimestampGreaterThan(
     String? value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'lastSyncTimestamp',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'lastSyncTimestamp',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<SyncMeta, SyncMeta, QAfterFilterCondition>
-      lastSyncTimestampBetween(
+  lastSyncTimestampLessThan(
+    String? value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'lastSyncTimestamp',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<SyncMeta, SyncMeta, QAfterFilterCondition>
+  lastSyncTimestampBetween(
     String? lower,
     String? upper, {
     bool includeLower = true,
@@ -301,84 +312,86 @@ extension SyncMetaQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'lastSyncTimestamp',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'lastSyncTimestamp',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<SyncMeta, SyncMeta, QAfterFilterCondition>
-      lastSyncTimestampStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  lastSyncTimestampStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'lastSyncTimestamp',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'lastSyncTimestamp',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<SyncMeta, SyncMeta, QAfterFilterCondition>
-      lastSyncTimestampEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  lastSyncTimestampEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'lastSyncTimestamp',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'lastSyncTimestamp',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<SyncMeta, SyncMeta, QAfterFilterCondition>
-      lastSyncTimestampContains(String value, {bool caseSensitive = true}) {
+  lastSyncTimestampContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'lastSyncTimestamp',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'lastSyncTimestamp',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<SyncMeta, SyncMeta, QAfterFilterCondition>
-      lastSyncTimestampMatches(String pattern, {bool caseSensitive = true}) {
+  lastSyncTimestampMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'lastSyncTimestamp',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'lastSyncTimestamp',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<SyncMeta, SyncMeta, QAfterFilterCondition>
-      lastSyncTimestampIsEmpty() {
+  lastSyncTimestampIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'lastSyncTimestamp',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'lastSyncTimestamp', value: ''),
+      );
     });
   }
 
   QueryBuilder<SyncMeta, SyncMeta, QAfterFilterCondition>
-      lastSyncTimestampIsNotEmpty() {
+  lastSyncTimestampIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'lastSyncTimestamp',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'lastSyncTimestamp', value: ''),
+      );
     });
   }
 }
@@ -432,11 +445,14 @@ extension SyncMetaQuerySortThenBy
 
 extension SyncMetaQueryWhereDistinct
     on QueryBuilder<SyncMeta, SyncMeta, QDistinct> {
-  QueryBuilder<SyncMeta, SyncMeta, QDistinct> distinctByLastSyncTimestamp(
-      {bool caseSensitive = true}) {
+  QueryBuilder<SyncMeta, SyncMeta, QDistinct> distinctByLastSyncTimestamp({
+    bool caseSensitive = true,
+  }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addDistinctBy(r'lastSyncTimestamp',
-          caseSensitive: caseSensitive);
+      return query.addDistinctBy(
+        r'lastSyncTimestamp',
+        caseSensitive: caseSensitive,
+      );
     });
   }
 }
@@ -450,7 +466,7 @@ extension SyncMetaQueryProperty
   }
 
   QueryBuilder<SyncMeta, String?, QQueryOperations>
-      lastSyncTimestampProperty() {
+  lastSyncTimestampProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'lastSyncTimestamp');
     });
